@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConnectFlow - Influencer Marketing Agency</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+```
+    body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        line-height: 1.6;
+        color: #111;
+        background: #fff;
+    }
+
+    /* Navigation */
+    nav {
+        background: #fff;
+        padding: 1.5rem 5%;
+        border-bottom: 1px solid #e5e5e5;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        backdrop-filter: blur(10px);
+        background: rgba(255, 255, 255, 0.95);
+    }
+
+    .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #000;
+        letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 3rem;
+        list-style: none;
+    }
+
+    .nav-links a {
+        text-decoration: none;
+        color: #666;
+        font-weight: 500;
+        font-size: 0.95rem;
+        transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+        color: #000;
+    }
+
+    .cta-button {
+        background: #000;
+        color: #fff;
+        padding: 0.7rem 1.8rem;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.95rem;
+        transition: all 0.2s;
+        display: inline-block;
+    }
+
+    .cta-button:hover {
+        background: #333;
+    }
+
+    /* Hero Section */
+    .hero {
+        background: #000;
+        color: #fff;
+        padding: 8rem 5% 10rem;
+        text-align: center;
+        position: relative;
+    }
+
+    .hero-content {
+        max-width: 900px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero h1 {
+        font-size: 4rem;
+        margin-bottom: 1.5rem;
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -2px;
+    }
+
+    .hero p {
+        font-size: 1.25rem;
+        margin-bottom: 3rem;
+        color: #999;
+        font-weight: 400;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+        margin-bottom: 3rem;
+    }
+
+    .hero-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .primary-btn, .secondary-btn {
+        padding: 1rem 2.5rem;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 1rem;
+        transition: all 0.2s;
+    }
+
+    .primary-btn {
+        background: #fff;
+        color: #000;
+    }
+
+    .primary-btn:hover {
+        background: #f5f5f5;
+    }
+
+    .secondary-btn {
+        background: transparent;
+        color: #fff;
+        border: 1px solid #333;
+    }
+
+    .secondary-btn:hover {
+        border-color: #fff;
+    }
+
+    /* Stats Section */
+    .stats {
+        background: #fafafa;
+        padding: 5rem 5%;
+    }
+
+    .stats-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 4rem;
+    }
+
+    .stat-item {
+        text-align: center;
+    }
+
+    .stat-number {
+        font-size: 3.5rem;
+        font-weight: 700;
+        color: #000;
+        margin-bottom: 0.5rem;
+        letter-spacing: -1px;
+    }
+
+    .stat-label {
+        color: #666;
+        font-size: 1rem;
+        font-weight: 500;
+    }
+
+    /* Section Styles */
+    section {
+        padding: 6rem 5%;
+    }
+
+    .section-header {
+        text-align: center;
+        max-width: 700px;
+        margin: 0 auto 5rem;
+    }
+
+    .section-header h2 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        color: #000;
+        font-weight: 700;
+        letter-spacing: -1px;
+    }
+
+    .section-header p {
+        font-size: 1.1rem;
+        color: #666;
+        font-weight: 400;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    /* Services Grid */
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 2rem;
+    }
+
+    .service-card {
+        background: #fafafa;
+        padding: 3rem 2rem;
+        border-radius: 8px;
+        border: 1px solid #e5e5e5;
+        transition: all 0.3s;
+    }
+
+    .service-card:hover {
+        border-color: #000;
+        background: #fff;
+    }
+
+    .service-icon {
+        font-size: 2rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .service-card h3 {
+        font-size: 1.4rem;
+        margin-bottom: 1rem;
+        color: #000;
+        font-weight: 600;
+    }
+
+    .service-card p {
+        color: #666;
+        line-height: 1.7;
+        font-size: 0.95rem;
+    }
+
+    /* How It Works */
+    .how-it-works {
+        background: #000;
+        color: #fff;
+    }
+
+    .how-it-works .section-header h2 {
+        color: #fff;
+    }
+
+    .how-it-works .section-header p {
+        color: #999;
+    }
+
+    .audience-tabs {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-bottom: 4rem;
+    }
+
+    .tab-button {
+        padding: 0.8rem 2rem;
+        border: 1px solid #333;
+        background: transparent;
+        border-radius: 6px;
+        font-size: 1rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+        color: #999;
+    }
+
+    .tab-button.active {
+        background: #fff;
+        color: #000;
+        border-color: #fff;
+    }
+
+    .tab-content {
+        display: none;
+    }
+
+    .tab-content.active {
+        display: block;
+    }
+
+    .steps-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+    }
+
+    .step {
+        background: #111;
+        padding: 2.5rem 2rem;
+        border-radius: 8px;
+        border: 1px solid #222;
+        text-align: left;
+        transition: border-color 0.3s;
+    }
+
+    .step:hover {
+        border-color: #fff;
+    }
+
+    .step-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 1.5rem;
+    }
+
+    .step h3 {
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .step p {
+        color: #999;
+        line-height: 1.7;
+    }
+
+    /* Contact Section */
+    .contact {
+        background: #fafafa;
+        color: #000;
+    }
+
+    .contact-container {
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .contact h2 {
+        text-align: center;
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        font-weight: 700;
+        letter-spacing: -1px;
+    }
+
+    .contact-intro {
+        text-align: center;
+        font-size: 1.1rem;
+        margin-bottom: 3rem;
+        color: #666;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+        font-size: 0.9rem;
+        color: #333;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        width: 100%;
+        padding: 1rem;
+        border: 1px solid #e5e5e5;
+        border-radius: 6px;
+        font-size: 1rem;
+        font-family: inherit;
+        transition: border-color 0.2s;
+        background: #fff;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+        outline: none;
+        border-color: #000;
+    }
+
+    .form-group textarea {
+        resize: vertical;
+        min-height: 120px;
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 1.2rem;
+        background: #000;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        font-size: 1rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .submit-btn:hover {
+        background: #333;
+    }
+
+    /* Footer */
+    footer {
+        background: #000;
+        color: #fff;
+        padding: 3rem 5%;
+        text-align: center;
+        border-top: 1px solid #111;
+    }
+
+    .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .social-links {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .social-links a {
+        color: #666;
+        font-size: 1.5rem;
+        transition: color 0.2s;
+    }
+
+    .social-links a:hover {
+        color: #fff;
+    }
+
+    footer p {
+        color: #666;
+        font-size: 0.9rem;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+        .nav-links {
+            display: none;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+        }
+
+        .hero-buttons {
+            flex-direction: column;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+        }
+
+        .audience-tabs {
+            flex-direction: column;
+        }
+
+        .services-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+```
+
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Sanyoj Media</div>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#contact" class="cta-button">Get Started</a>
+        </div>
+    </nav>
+
+```
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Connect Brands with Influential Voices</h1>
+        <p>We bridge the gap between Instagram influencers and brands, creating authentic partnerships that drive real results.</p>
+        <div class="hero-buttons">
+            <a href="#contact" class="primary-btn">I'm a Brand</a>
+            <a href="#contact" class="secondary-btn">I'm an Influencer</a>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats">
+    <div class="stats-container">
+        <div class="stat-item">
+            <div class="stat-number">50+</div>
+            <div class="stat-label">Influencers Worked With</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">5+</div>
+            <div class="stat-label">Brands</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">1M+</div>
+            <div class="stat-label">Combined Reach</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">2025</div>
+            <div class="stat-label">Founded</div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section id="services">
+    <div class="container">
+        <div class="section-header">
+            <h2>What We Do</h2>
+            <p>We specialize in creating meaningful connections that drive engagement and deliver measurable results</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🎯</div>
+                <h3>Perfect Matches</h3>
+                <p>We carefully match brands with influencers whose audience, values, and content style align perfectly with your campaign goals.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📊</div>
+                <h3>Campaign Management</h3>
+                <p>From strategy to execution and reporting, we handle every aspect of your influencer marketing campaign.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">💰</div>
+                <h3>Fair Negotiations</h3>
+                <p>We ensure transparent pricing and fair compensation for influencers while maximizing ROI for brands.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📈</div>
+                <h3>Performance Tracking</h3>
+                <p>Real-time analytics and detailed reports help you understand the impact of every collaboration.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🤝</div>
+                <h3>Long-term Partnerships</h3>
+                <p>We build lasting relationships between brands and influencers for ongoing authentic collaborations.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">✨</div>
+                <h3>Creative Support</h3>
+                <p>Our team provides creative guidance to ensure content resonates with audiences and meets brand standards.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section id="how-it-works" class="how-it-works">
+    <div class="container">
+        <div class="section-header">
+            <h2>How It Works</h2>
+            <p>Simple, transparent, and effective process for both brands and influencers</p>
+        </div>
+        
+        <div class="audience-tabs">
+            <button class="tab-button active" onclick="switchTab('brands')">For Brands</button>
+            <button class="tab-button" onclick="switchTab('influencers')">For Influencers</button>
+        </div>
+
+        <div id="brands" class="tab-content active">
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Share Your Goals</h3>
+                    <p>Tell us about your brand, target audience, and campaign objectives.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>We Find Matches</h3>
+                    <p>Our team identifies the perfect influencers from our curated network.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Launch Campaign</h3>
+                    <p>We manage everything from contracts to content approval and posting.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Track Results</h3>
+                    <p>Monitor performance with detailed analytics and comprehensive reports.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="influencers" class="tab-content">
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Join Our Network</h3>
+                    <p>Apply to join our exclusive community of vetted influencers.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Get Matched</h3>
+                    <p>We connect you with brands that align with your niche and values.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Create Content</h3>
+                    <p>Produce authentic content that resonates with your audience.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Get Paid</h3>
+                    <p>Receive fair compensation for your work with timely payments.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="contact">
+    <div class="contact-container">
+        <h2>Let's Work Together</h2>
+        <p class="contact-intro">Whether you're a brand looking to amplify your message or an influencer ready to grow, we'd love to hear from you.</p>
+        
+        <form>
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="type">I am a...</label>
+                <select id="type" name="type" required>
+                    <option value="">Select an option</option>
+                    <option value="brand">Brand/Business</option>
+                    <option value="influencer">Influencer/Creator</option>
+                    <option value="agency">Agency</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" required></textarea>
+            </div>
+            
+            <button type="submit" class="submit-btn">Send Message</button>
+        </form>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-content">
+        <div class="social-links">
+            <a href="#" title="Instagram">📷</a>
+            <a href="#" title="LinkedIn">💼</a>
+            <a href="#" title="Twitter">🐦</a>
+            <a href="#" title="Email">✉️</a>
+        </div>
+        <p>&copy; 2025 Sanyoj Media. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+    function switchTab(tabName) {
+        // Hide all tab contents
+        document.querySelectorAll('.tab-content').forEach(content => {
+            content.classList.remove('active');
+        });
+        
+        // Remove active class from all buttons
+        document.querySelectorAll('.tab-button').forEach(button => {
+            button.classList.remove('active');
+        });
+        
+        // Show selected tab content
+        document.getElementById(tabName).classList.add('active');
+        
+        // Add active class to clicked button
+        event.target.classList.add('active');
+    }
+
+    // Form submission handler
+    document.querySelector('form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Thank you for your interest! We\'ll get back to you soon.');
+        this.reset();
+    });
+
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+</script>
+```
+
+</body>
+</html>
